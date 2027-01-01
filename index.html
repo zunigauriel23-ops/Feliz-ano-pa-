@@ -61,7 +61,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.35s ease;
     }
 
     .envelope::before {
@@ -199,7 +198,7 @@
 </head>
 <body>
   <main class="stage">
-    <div class="envelope-wrap" id="envelopeWrap" title="Haz clic para abrir la carta">
+    <div class="envelope-wrap" id="envelopeWrap" title="Toca para abrir la carta">
       <div class="envelope" id="envelope">
         <div class="flap"></div>
         <div class="seal">❤️</div>
@@ -212,12 +211,7 @@
       <p class="letter-body">gracias por todo el esfuerzos que hiciste por nosotros, gracias por todo y haber si un día nos vemos pa 🫂❤️</p>
 
       <figure class="photo-box">
-        <img
-          id="letterPhoto"
-          src="Screenshot_20270101_004521.jpg"
-          alt="Foto dentro de la carta"
-          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='40771.jpg';}"
-        />
+        <img src="Screenshot_20270101_004521.jpg" alt="Foto dentro de la carta" />
       </figure>
 
       <div class="letter-sign">Con cariño, Uriel Zuñiga Romero</div>
