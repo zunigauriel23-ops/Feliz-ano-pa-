@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carta Interactiva — Feliz Año Nuevo, Pa</title>
+  <title>Feliz Año Nuevo, Pa</title>
   <style>
     :root {
       --bg-1: #f7f1ea;
@@ -12,35 +12,9 @@
       --ink: #2b241f;
       --muted: #6e6259;
       --accent: #a64b3a;
-      --accent-soft: #ead4cc;
       --envelope: #c86d57;
       --envelope-dark: #a5523f;
       --border: rgba(43, 36, 31, 0.12);
-    }
-
-    body[data-theme="sage"] {
-      --bg-1: #eef3ef;
-      --bg-2: #e2ebe4;
-      --paper: #fcfdfb;
-      --ink: #222d26;
-      --muted: #58695e;
-      --accent: #3f6d56;
-      --accent-soft: #d5e4dc;
-      --envelope: #55846c;
-      --envelope-dark: #3f6853;
-    }
-
-    body[data-theme="midnight"] {
-      --bg-1: #171a21;
-      --bg-2: #222733;
-      --paper: #262b38;
-      --ink: #f2eee8;
-      --muted: #b5b0a8;
-      --accent: #d98a6c;
-      --accent-soft: rgba(217, 138, 108, 0.18);
-      --envelope: #8c4f3d;
-      --envelope-dark: #6b3b2d;
-      --border: rgba(242, 238, 232, 0.14);
     }
 
     * {
@@ -54,76 +28,24 @@
       color: var(--ink);
       background: radial-gradient(circle at top, var(--bg-1), var(--bg-2));
       display: flex;
-      flex-direction: column;
       align-items: center;
+      justify-content: center;
       padding: 28px 16px 64px;
-      transition: background 0.35s ease, color 0.35s ease;
       overflow-x: hidden;
-    }
-
-    .topbar {
-      width: 100%;
-      max-width: 960px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    .toolbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    button,
-    .file-label {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--ink);
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
-      font-family: inherit;
-    }
-
-    button:hover,
-    .file-label:hover {
-      transform: translateY(-1px);
-      background: var(--accent-soft);
-    }
-
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    button.primary:hover {
-      opacity: 0.94;
-      background: var(--accent);
     }
 
     .stage {
       width: 100%;
-      max-width: 720px;
+      max-width: 680px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 24px;
     }
 
-    /* Sobre */
     .envelope-wrap {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       perspective: 1200px;
       cursor: pointer;
     }
@@ -187,7 +109,6 @@
       transform: scale(0.7);
     }
 
-    /* Carta */
     .letter {
       width: 100%;
       background: var(--paper);
@@ -241,12 +162,6 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--bg-1);
-      display: none;
-      flex-direction: column;
-    }
-
-    .photo-box.has-photo {
-      display: flex;
     }
 
     .photo-box img {
@@ -256,86 +171,10 @@
       display: block;
     }
 
-    .photo-caption {
-      padding: 10px 14px;
-      font-size: 0.95rem;
-      color: var(--muted);
-      text-align: center;
-      font-style: italic;
-    }
-
     .letter-sign {
       margin-top: 8px;
       font-size: 1.15rem;
       font-style: italic;
-    }
-
-    /* Panel de edición */
-    .editor {
-      width: 100%;
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      display: grid;
-      gap: 14px;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    .editor.hidden,
-    .topbar.hidden {
-      display: none;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    label {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    input,
-    textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: transparent;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    .dropzone {
-      border: 1.5px dashed var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .dropzone.dragover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .status {
-      font-size: 0.85rem;
-      color: var(--muted);
-      min-height: 1.2em;
     }
 
     .particle {
@@ -358,21 +197,7 @@
     }
   </style>
 </head>
-<body data-theme="warm">
-  <header class="topbar" id="topbar">
-    <div class="toolbar-group">
-      <button id="toggleEnvelopeBtn">Abrir / cerrar sobre</button>
-      <button id="toggleEditorBtn">Editar carta</button>
-      <button id="previewBtn">Vista limpia</button>
-    </div>
-    <div class="toolbar-group">
-      <button data-theme-btn="warm">Cálido</button>
-      <button data-theme-btn="sage">Salvia</button>
-      <button data-theme-btn="midnight">Noche</button>
-      <button id="copyLinkBtn" class="primary">Copiar enlace</button>
-    </div>
-  </header>
-
+<body>
   <main class="stage">
     <div class="envelope-wrap" id="envelopeWrap" title="Haz clic para abrir la carta">
       <div class="envelope" id="envelope">
@@ -382,100 +207,28 @@
     </div>
 
     <article class="letter" id="letter">
-      <div class="letter-date" id="viewDate">1 de enero de 2027</div>
-      <h1 class="letter-greeting" id="viewGreeting">Feliz Año Nuevo, Pa</h1>
-      <p class="letter-body" id="viewBody">gracias por todo el esfuerzos que hiciste por nosotros, gracias por todo y haber si un día nos vemos pa 🫂❤️</p>
+      <div class="letter-date">1 de enero de 2027</div>
+      <h1 class="letter-greeting">Feliz Año Nuevo, Pa</h1>
+      <p class="letter-body">gracias por todo el esfuerzos que hiciste por nosotros, gracias por todo y haber si un día nos vemos pa 🫂❤️</p>
 
-      <figure class="photo-box" id="photoBox">
-        <img id="viewPhoto" alt="Foto dentro de la carta" />
-        <figcaption class="photo-caption" id="viewCaption"></figcaption>
+      <figure class="photo-box">
+        <img
+          id="letterPhoto"
+          src="Screenshot_20270101_004521.jpg"
+          alt="Foto dentro de la carta"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='40771.jpg';}"
+        />
       </figure>
 
-      <div class="letter-sign" id="viewSign">Con cariño, Uriel Zuñiga Romero</div>
+      <div class="letter-sign">Con cariño, Uriel Zuñiga Romero</div>
     </article>
-
-    <section class="editor" id="editor">
-      <div class="grid-2">
-        <label>
-          Saludo
-          <input id="inputGreeting" type="text" value="Feliz Año Nuevo, Pa" />
-        </label>
-        <label>
-          Fecha
-          <input id="inputDate" type="text" value="1 de enero de 2027" />
-        </label>
-      </div>
-
-      <label>
-        Mensaje
-        <textarea id="inputBody">gracias por todo el esfuerzos que hiciste por nosotros, gracias por todo y haber si un día nos vemos pa 🫂❤️</textarea>
-      </label>
-
-      <div class="grid-2">
-        <label>
-          Firma
-          <input id="inputSign" type="text" value="Con cariño, Uriel Zuñiga Romero" />
-        </label>
-        <label>
-          Pie de foto (opcional)
-          <input id="inputCaption" type="text" placeholder="Ej. Un abrazo a la distancia" />
-        </label>
-      </div>
-
-      <div class="dropzone" id="dropzone">
-        Arrastra tu imagen aquí (como <strong>40771.jpg</strong>) o
-        <label class="file-label" style="display:inline-block;margin-left:6px;">
-          Elegir foto
-          <input id="photoInput" type="file" accept="image/*" hidden />
-        </label>
-        <button type="button" id="removePhotoBtn" style="margin-left:6px;">Quitar foto</button>
-      </div>
-
-      <div class="status" id="status"></div>
-    </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "carta_interactiva_pa_2027_v1";
-
-    const els = {
-      topbar: document.getElementById("topbar"),
-      envelopeWrap: document.getElementById("envelopeWrap"),
-      envelope: document.getElementById("envelope"),
-      letter: document.getElementById("letter"),
-      editor: document.getElementById("editor"),
-      toggleEnvelopeBtn: document.getElementById("toggleEnvelopeBtn"),
-      toggleEditorBtn: document.getElementById("toggleEditorBtn"),
-      previewBtn: document.getElementById("previewBtn"),
-      copyLinkBtn: document.getElementById("copyLinkBtn"),
-      inputGreeting: document.getElementById("inputGreeting"),
-      inputDate: document.getElementById("inputDate"),
-      inputBody: document.getElementById("inputBody"),
-      inputSign: document.getElementById("inputSign"),
-      inputCaption: document.getElementById("inputCaption"),
-      viewGreeting: document.getElementById("viewGreeting"),
-      viewDate: document.getElementById("viewDate"),
-      viewBody: document.getElementById("viewBody"),
-      viewSign: document.getElementById("viewSign"),
-      photoBox: document.getElementById("photoBox"),
-      viewPhoto: document.getElementById("viewPhoto"),
-      viewCaption: document.getElementById("viewCaption"),
-      photoInput: document.getElementById("photoInput"),
-      removePhotoBtn: document.getElementById("removePhotoBtn"),
-      dropzone: document.getElementById("dropzone"),
-      status: document.getElementById("status")
-    };
-
-    let state = {
-      greeting: "Feliz Año Nuevo, Pa",
-      date: "1 de enero de 2027",
-      body: "gracias por todo el esfuerzos que hiciste por nosotros, gracias por todo y haber si un día nos vemos pa 🫂❤️",
-      sign: "Con cariño, Uriel Zuñiga Romero",
-      caption: "",
-      photo: "",
-      theme: "warm",
-      isOpen: false
-    };
+    const envelopeWrap = document.getElementById("envelopeWrap");
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    let isOpen = false;
 
     function spawnParticles() {
       const icons = ["❤️", "🫂", "✨", "🎉"];
@@ -490,171 +243,12 @@
       }
     }
 
-    function setEnvelopeOpen(open) {
-      state.isOpen = open;
-      els.envelope.classList.toggle("open", open);
-      els.letter.classList.toggle("visible", open);
-      if (open) spawnParticles();
-      saveState();
-    }
-
-    function render() {
-      document.body.dataset.theme = state.theme;
-      els.viewGreeting.textContent = state.greeting;
-      els.viewDate.textContent = state.date;
-      els.viewBody.textContent = state.body;
-      els.viewSign.textContent = state.sign;
-      els.viewCaption.textContent = state.caption;
-      els.viewCaption.style.display = state.caption ? "block" : "none";
-
-      if (state.photo) {
-        els.viewPhoto.src = state.photo;
-        els.photoBox.classList.add("has-photo");
-      } else {
-        els.viewPhoto.removeAttribute("src");
-        els.photoBox.classList.remove("has-photo");
-      }
-
-      els.envelope.classList.toggle("open", state.isOpen);
-      els.letter.classList.toggle("visible", state.isOpen);
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        els.status.textContent = "La foto es muy pesada para guardar en el navegador, pero sigue visible aquí.";
-      }
-    }
-
-    function loadFromHash() {
-      const hash = window.location.hash;
-      if (!hash.startsWith("#data=")) return;
-      try {
-        const json = decodeURIComponent(escape(atob(hash.slice(6))));
-        const parsed = JSON.parse(json);
-        state = { ...state, ...parsed, photo: "" };
-      } catch (_) {}
-    }
-
-    function loadFromStorage() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        state = { ...state, ...parsed };
-      } catch (_) {}
-    }
-
-    function syncInputs() {
-      els.inputGreeting.value = state.greeting;
-      els.inputDate.value = state.date;
-      els.inputBody.value = state.body;
-      els.inputSign.value = state.sign;
-      els.inputCaption.value = state.caption;
-    }
-
-    function handleFile(file) {
-      if (!file || !file.type.startsWith("image/")) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.photo = reader.result;
-        if (!state.isOpen) setEnvelopeOpen(true);
-        render();
-        saveState();
-        els.status.textContent = `Foto cargada: ${file.name}`;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    ["inputGreeting", "inputDate", "inputBody", "inputSign", "inputCaption"].forEach((id) => {
-      els[id].addEventListener("input", () => {
-        state.greeting = els.inputGreeting.value;
-        state.date = els.inputDate.value;
-        state.body = els.inputBody.value;
-        state.sign = els.inputSign.value;
-        state.caption = els.inputCaption.value;
-        render();
-        saveState();
-      });
+    envelopeWrap.addEventListener("click", () => {
+      isOpen = !isOpen;
+      envelope.classList.toggle("open", isOpen);
+      letter.classList.toggle("visible", isOpen);
+      if (isOpen) spawnParticles();
     });
-
-    els.envelopeWrap.addEventListener("click", () => setEnvelopeOpen(!state.isOpen));
-    els.toggleEnvelopeBtn.addEventListener("click", () => setEnvelopeOpen(!state.isOpen));
-
-    els.toggleEditorBtn.addEventListener("click", () => {
-      els.editor.classList.toggle("hidden");
-    });
-
-    els.previewBtn.addEventListener("click", () => {
-      const clean = !els.topbar.classList.contains("hidden");
-      els.topbar.classList.toggle("hidden", clean);
-      els.editor.classList.toggle("hidden", clean);
-      if (clean && !state.isOpen) setEnvelopeOpen(true);
-      els.status.textContent = clean ? "Toca el encabezado o recarga para salir de vista limpia." : "";
-    });
-
-    document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.theme = btn.dataset.themeBtn;
-        render();
-        saveState();
-      });
-    });
-
-    els.photoInput.addEventListener("change", (e) => handleFile(e.target.files[0]));
-    els.removePhotoBtn.addEventListener("click", () => {
-      state.photo = "";
-      els.photoInput.value = "";
-      render();
-      saveState();
-      els.status.textContent = "Foto eliminada.";
-    });
-
-    ["dragenter", "dragover"].forEach((evt) => {
-      els.dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        els.dropzone.classList.add("dragover");
-      });
-    });
-
-    ["dragleave", "drop"].forEach((evt) => {
-      els.dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        els.dropzone.classList.remove("dragover");
-      });
-    });
-
-    els.dropzone.addEventListener("drop", (e) => {
-      handleFile(e.dataTransfer.files[0]);
-    });
-
-    els.copyLinkBtn.addEventListener("click", async () => {
-      const payload = {
-        greeting: state.greeting,
-        date: state.date,
-        body: state.body,
-        sign: state.sign,
-        caption: state.caption,
-        theme: state.theme,
-        isOpen: true
-      };
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-      const url = `${location.origin}${location.pathname}#data=${encoded}`;
-      try {
-        await navigator.clipboard.writeText(url);
-        els.status.textContent = state.photo
-          ? "Enlace copiado (la foto local no viaja en el enlace; súbela al abrir)."
-          : "Enlace copiado al portapapeles.";
-      } catch (_) {
-        els.status.textContent = "No se pudo copiar automáticamente.";
-      }
-    });
-
-    loadFromStorage();
-    loadFromHash();
-    syncInputs();
-    render();
   </script>
 </body>
 </html>
